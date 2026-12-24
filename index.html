@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alexander chopan</title>
+<meta name="description" content="alexander chopan — accountless.eth. things i've done and picked up along the way.">
+<link rel="icon" href="img/eba3ca0a-641a-478a-9320-0a2bba796a61_IMG-1412.jpeg">
+<style>
+  :root { --bg:#000; --ink:#fff; --dim:#8e8e93; --tile:#111113; --tile-hi:#1c1c1f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.35 -apple-system, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+
+  .page { max-width:1240px; margin:0 auto; padding:56px 32px 96px; display:grid; grid-template-columns:260px 1fr; gap:64px; align-items:start; }
+
+  /* who */
+  .who { position:sticky; top:56px; }
+  .avatar { width:96px; height:96px; border-radius:50%; object-fit:cover; display:block; background:var(--tile); }
+  .who h1 { font-size:26px; font-weight:700; margin-top:20px; }
+  .who .ens { font-size:15px; margin-top:2px; }
+  .who .about { color:var(--dim); font-size:14px; line-height:1.5; margin-top:14px; }
+  .social { display:flex; gap:16px; margin-top:20px; }
+  .social a { width:24px; height:24px; opacity:.95; transition:opacity .15s, transform .15s; }
+  .social a:hover { opacity:1; transform:translateY(-2px); }
+  .social svg { width:24px; height:24px; fill:#fff; display:block; }
+  .jump { margin-top:36px; display:flex; flex-direction:column; gap:2px; }
+  .jump a { color:var(--dim); font-size:14px; padding:5px 0; transition:color .15s; }
+  .jump a:hover, .jump a.on { color:var(--ink); }
+
+  /* sections */
+  section { scroll-margin-top:40px; }
+  section + section { margin-top:44px; }
+  h2 { font-size:20px; font-weight:700; }
+  .say { color:var(--dim); font-size:15px; line-height:1.45; margin:4px 0 16px; max-width:56ch; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:10px; }
+  .tile { display:flex; align-items:center; gap:14px; background:var(--tile); border-radius:16px; padding:10px 14px 10px 10px; min-height:76px; transition:background .15s, transform .15s; }
+  .tile:hover { background:var(--tile-hi); transform:translateY(-2px); }
+  .tile:active { transform:scale(.98); }
+  .tile img { width:56px; height:56px; border-radius:10px; object-fit:cover; flex:none; background:#000; }
+  .tile .t { font-size:15px; font-weight:600; line-height:1.25; }
+  .tile .k { font-size:12px; color:var(--dim); margin-top:3px; }
+  .tile .go { margin-left:auto; color:var(--dim); flex:none; width:16px; height:16px; }
+  .tile .go svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; display:block; }
+
+  @media (max-width: 860px) {
+    .page { grid-template-columns:1fr; gap:36px; padding:40px 16px 72px; }
+    .who { position:static; text-align:center; }
+    .avatar { margin:0 auto; }
+    .social { justify-content:center; }
+    .jump { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 16px; margin-top:24px; }
+    .grid { grid-template-columns:1fr 1fr; }
+    .tile { flex-direction:column; align-items:flex-start; padding:10px; gap:10px; }
+    .tile img { width:100%; height:auto; aspect-ratio:1; }
+    .tile .go { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="who">
+    <img class="avatar" id="avatar" alt="">
+    <h1>alexander chopan</h1>
+    <div class="ens">accountless.eth</div>
+    <p class="about">working on machines.cash. ex- trust wallet. sequence. pimlico. poap. polygon. metamask. paxful. flipside crypto. dash. bridgewater. darpa. secdef. navy. dia.</p>
+    <div class="social" id="social"></div>
+    <nav class="jump" id="jump"></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const U = 'files/';
+const I = 'img/';
+document.getElementById('avatar').src = I + 'eba3ca0a-641a-478a-9320-0a2bba796a61_IMG-1412.jpeg';
+
+// [title, destination ('~' = file on the Linktree host), thumbnail]
+const SECTIONS = [
+  ['Me', "my journey so far. this site holds things i've done and picked up along the way.", [
+    ['career', '~chopan-resume-2026-12.pdf', '754d8fca-f1da-4b09-9307-490fd714a739_CleanShot-2025-03-01-at-18.17-Background-Removed.20-2x.png'],
+    ['government', '~alexchopangovt.pdf', '0c769bf6-1ee3-42fc-bada-4ab79ab0db02_IMG-1700-Background-Removed.png'],
+    ['school', '~education.pdf', 'c1d25bd8-2a38-4883-8867-69f1118c647a_IMG-3979.jpeg'],
+  ]],
+  ["What I'm working on", "what i'm building now.", [
+    ['casberi: a wallet that keeps you posted and private', 'https://casberi.app', '8e4e0480-df1f-422a-adb0-d5eb174d6a41_CleanShot-2026-11-10-at-10.08.25-PM-2x.png'],
+  ]],
+  ['Product', "products i've designed, prototyped and written up.", [
+    ['prototypes', 'https://alexanderchopan.github.io/prototypes/', '282c3a14-9296-4f0b-9dd8-93dc9bd876b3_CleanShot-2026-04-12-at-20.14.41-2x.png'],
+    ['controller', '~controller-tldr.pdf', '364edfdf-4d47-49fc-a846-4c9075bf179f_IMG-3989.jpeg'],
+    ['grantr', 'https://grantr.id', '4c73e325-68cc-4650-bc75-79eba87f6479_CleanShot-2026-04-23-at-13.45.59-2x.png'],
+    ['grantr: your agent controller', 'https://paragraph.com/@accountless/grantr-your-agent-controller', '64623879-0276-41b1-a975-4529fd14c6c4_og.png'],
+    ['machines.cash', 'https://paragraph.com/@accountless/what-is-machinescash?referrer=0x2F60D2BB84Eb8df6951F7215ef035eF052BA2725', 'ec2846d5-60ac-4d96-84a2-5d9202503102_5A8187B4-689E-4507-915C-2061EB2654E0.png'],
+    ['realtime custody', 'https://paragraph.com/@accountless-2/realtime-custody', '55e20d3c-ebc8-4f1e-aeca-3143511d68e7_IMG-0068.jpeg'],
+    ['smart keychain', '~sealvault-tldr.pdf', '936f31d3-7805-4388-9307-ad21ea1d1af6_CleanShot-2025-01-28-at-04.26.01-2x.png'],
+    ['smartprofiles', 'https://alexanderchopan.github.io/prototypes/smartprofiles.html', '8b758985-b8f0-4acb-80de-1e80866dcc2e_IMG-2734.jpeg'],
+    ['zerotrust accounts', 'https://mirror.xyz/accountless.eth/EDzzjK6zASq0v70m-eb1yeESzifRA0R49bepYQPqqIk', 'e72bf96a-a89e-4a16-a6a7-a903a18d7ead_IMG-0007.jpeg'],
+  ]],
+  ['Publications', "things i've written, from intelligence analysis to internet identity.", [
+    ['chinese denial and deception', '~37-3--32-67.pdf', 'f2c99410-fad4-4aa7-94fe-96a169da0cba_CleanShot-2024-08-01-at-02.46.01-2x.png'],
+    ['chinese leadership decision making', '~A-Table-for-Two--Jiang-Zemin-and-the-PLA.pdf', 'd425df01-2090-422d-8e7d-f16e26e16197_CleanShot-2024-08-01-at-02.48.02-2x.png'],
+    ['consumer identity', 'https://bit.ly/consumerID', '35fe1d73-5853-446d-8270-9df1bf99a1aa_hqdefault.jpeg'],
+    ['account abstraction and prediction markets', 'https://paragraph.com/@accountless/account-abstraction-for-parlays-across-prediction-markets?referrer=0x2F60D2BB84Eb8df6951F7215ef035eF052BA2725', '241b5f06-3573-4d93-a4e5-d74cebc21b75_og.png'],
+    ['towards an account manager', 'https://paragraph.com/@accountless/preview/oYl0T8H8guFtDBc6wdvU', '12b0cabe-ba37-474f-8f3d-41954a672024_qr3vkimsujhdqdavyqx2.webp'],
+    ['web3 sucks', 'https://paragraph.com/@accountless-2/web3-sucks?referrer=0x2F60D2BB84Eb8df6951F7215ef035eF052BA2725', '396009f2-0abb-4ed8-ab29-4389ecbec381_Image.jpeg'],
+    ['what is internet identity', 'https://paragraph.com/@accountless-2/what-is-internet-identity', '05ab8599-ddc3-4dae-ad5c-2670bb4688c1_0G6DCA416lj8uPxYkPDJR.jpeg'],
+    ['what is self custody', 'https://paragraph.com/@accountless/what-is-self-custody', '266af602-383a-422f-8b00-01ecd8e08a73_IMG-2179.jpeg'],
+  ]],
+  ['Growth', "how i've thought about growth and made it happen.", [
+    ['dash core group', '~DashCoreGroup.pdf', 'cefae4c6-7ebe-4b5a-a480-8537bd6306e3_CleanShot-2025-01-28-at-04.58.57-2x.png'],
+    ['paxful', '~paxful-metrics.pdf', '22195f8e-e3f5-40e3-9f87-997f599cd707_CleanShot-2025-01-28-at-05.08.06-2x.png'],
+    ['pimlico', '~117.pdf', 'e11be671-c2d9-403d-b485-3f07c5336f55_117.png'],
+    ['poap a', '~poap-product-a.pdf', 'be07cf55-a874-4365-89b9-112330d932de_IMG-6208.jpeg'],
+    ['poap b', '~poap-product-b.pdf', '1c87967f-69b9-4057-98c4-6214d355cb74_IMG-4275.png'],
+  ]],
+  ['Evals', "how others have assessed me: tests, evaluations and awards.", [
+    ['test: captain, predictive index', '~chopan--alexander---Behavioral-Report.pdf', '186e9dd6-cfb7-4949-a17d-2fdae5ed15f2_CleanShot-2025-03-01-at-18.48-Background-Removed.30-2x-2.png'],
+    ['test: intj, myers-briggs', '~Shaper.pdf', 'da599a5c-5425-49c2-8da0-d800f252d992_3240209.jpeg'],
+    ['evals: defense dept, 2000-2013', '~2000-2013-evals.pdf', '19974b72-4849-4e0c-acf9-3eeb7b01178e_CleanShot-2025-03-01-at-18.09-Background-Removed.49-2x.png'],
+    ['award: defense dept, 2012', '~2012-chopan-award-b.pdf', '338f4f5a-ea9f-48fc-9fca-ef95246fee78_CleanShot-2025-03-01-at-18.08-Background-Removed.51-2x.png'],
+    ['award: defense dept, 2011', '~2011-chopan-award-a.pdf', '5b44f5ac-c179-4b35-ab88-bb7ed8d14f03_CleanShot-2025-03-01-at-18.13-Background-Removed.03-2x.png'],
+  ]],
+];
+
+const SOCIAL = [
+  ['Bluesky', 'https://bsky.app/profile/alexanderchopan.bsky.social', 'M5.2 3.3C7.95 5.37 10.9 9.55 12 11.8c1.1-2.25 4.05-6.43 6.8-8.5C20.78 1.8 24 .65 24 4.3c0 .73-.42 6.13-.66 7-.85 3.03-3.94 3.8-6.69 3.33 4.8.82 6.03 3.53 3.39 6.24-5.01 5.15-7.2-1.29-7.77-2.94-.1-.3-.15-.44-.27-.44s-.17.14-.27.44c-.56 1.65-2.76 8.09-7.77 2.94-2.64-2.71-1.42-5.42 3.39-6.24-2.75.47-5.84-.3-6.69-3.33C.42 10.43 0 5.03 0 4.3 0 .65 3.22 1.8 5.2 3.3z'],
+  ['LinkedIn', 'https://linkedin.com/in/alexanderchopan', 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z'],
+  ['Mastodon', 'https://mastodon.social/@alexanderchopan', 'M23.27 5.31c-.35-2.58-2.62-4.61-5.3-5C17.5.24 15.8 0 11.83 0h-.03C7.84 0 7 .24 6.54.31 3.94.69 1.56 2.5.98 5.1c-.28 1.28-.31 2.7-.26 4 .07 1.87.09 3.73.26 5.6.12 1.23.33 2.46.62 3.66.55 2.24 2.78 4.1 4.96 4.86 2.34.79 4.85.92 7.26.38.26-.06.53-.13.79-.21.59-.19 1.28-.4 1.79-.76v-2.9c-1.56.37-3.15.56-4.75.55-2.75 0-3.49-1.3-3.7-1.84a5.7 5.7 0 0 1-.32-1.45c1.54.37 3.12.56 4.71.55.38 0 .76 0 1.14-.01 1.59-.04 3.27-.13 4.83-.43 1.89-.36 3.69-1.49 3.87-4.35.01-.11.02-1.18.02-1.3 0-.4.13-2.82-.02-4.31zm-3.75 7.15h-2.48V6.39c0-1.28-.54-1.93-1.63-1.93-1.2 0-1.8.77-1.8 2.3v3.33H11.15V6.76c0-1.53-.6-2.3-1.8-2.3-1.08 0-1.62.65-1.62 1.93v6.07H5.24V6.2c0-1.28.33-2.29.98-3.04.68-.75 1.56-1.14 2.66-1.14 1.27 0 2.23.49 2.87 1.46l.62 1.04.62-1.04c.64-.97 1.6-1.46 2.87-1.46 1.1 0 1.98.39 2.66 1.14.65.75.98 1.76.98 3.04z'],
+  ['YouTube', 'https://youtube.com/@smartcontractaccounts', 'M23.5 6.2a3 3 0 0 0-2.12-2.13C19.5 3.56 12 3.56 12 3.56s-7.5 0-9.38.5A3 3 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3 3 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z'],
+  ['GitHub', 'https://github.com/alexanderchopan', 'M12 .3a12 12 0 0 0-3.8 23.4c.6.1.83-.26.83-.58v-2.23c-3.34.72-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3'],
+  ['X', 'https://x.com/alexanderchopan', 'M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z'],
+];
+
+const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const kind = d => d.startsWith('~') ? 'PDF' : new URL(d).host.replace(/^www\./, '');
+const href = d => d.startsWith('~') ? U + d.slice(1) : d;
+const ARROW = '<svg viewBox="0 0 16 16"><path d="M5 3h8v8M13 3L3 13"/></svg>';
+const DOWN = '<svg viewBox="0 0 16 16"><path d="M8 2v9M4 7.5L8 11.5l4-4M3 14h10"/></svg>';
+
+document.getElementById('social').innerHTML = SOCIAL.map(([n, u, p]) =>
+  `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></a>`).join('');
+
+document.getElementById('jump').innerHTML = SECTIONS.map(([h]) => `<a href="#${slug(h)}">${h}</a>`).join('');
+
+document.getElementById('main').innerHTML = SECTIONS.map(([h, say, items]) => `
+  <section id="${slug(h)}">
+    <h2>${h}</h2>
+    <p class="say">${say}</p>
+    <div class="grid">${items.map(([t, d, img]) => `
+      <a class="tile" href="${href(d)}" target="_blank" rel="noopener">
+        <img src="${I + img}" alt="" loading="lazy">
+        <div><div class="t">${t}</div><div class="k">${kind(d)}</div></div>
+        <span class="go">${d.startsWith('~') ? DOWN : ARROW}</span>
+      </a>`).join('')}
+    </div>
+  </section>`).join('');
+
+// light the side menu for the section in view
+const links = [...document.querySelectorAll('.jump a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
