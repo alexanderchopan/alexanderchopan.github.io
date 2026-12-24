@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alexander chopan</title>
 <meta name="description" content="alexander chopan — accountless.eth. things i've done and picked up along the way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexanderchopan.github.io/">
+<meta property="og:title" content="alexander chopan">
+<meta property="og:description" content="who i am and what i'm like. things i've done and picked up along the way.">
+<meta property="og:image" content="https://alexanderchopan.github.io/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="alexander chopan">
+<meta name="twitter:description" content="who i am and what i'm like. things i've done and picked up along the way.">
+<meta name="twitter:image" content="https://alexanderchopan.github.io/card.png">
 <link rel="icon" href="img/eba3ca0a-641a-478a-9320-0a2bba796a61_IMG-1412.jpeg">
 <style>
   :root { --bg:#000; --ink:#fff; --dim:#8e8e93; --tile:#18181b; --tile-hi:#232327; }
@@ -25,6 +36,9 @@
   .social a { width:24px; height:24px; opacity:.95; transition:opacity .15s, transform .15s; }
   .social a:hover { opacity:1; transform:translateY(-2px); }
   .social svg { width:24px; height:24px; fill:#fff; display:block; }
+  .call { display:inline-block; margin-top:22px; padding:10px 18px; border-radius:999px; background:#fff; color:#000; font-size:14px; font-weight:600; transition:transform .15s, opacity .15s; }
+  .call:hover { transform:translateY(-2px); }
+  .call:active { transform:scale(.97); opacity:.85; }
   .jump { margin-top:36px; display:flex; flex-direction:column; gap:2px; }
   .jump a { text-transform:lowercase; color:var(--dim); font-size:14px; padding:5px 0; transition:color .15s; }
   .jump a:hover, .jump a.on { color:var(--ink); }
@@ -65,6 +79,7 @@
     <div class="ens">accountless.eth</div>
     <p class="about">working on casberi.app. ex- trust wallet. sequence. pimlico. poap. polygon. metamask. paxful. flipside crypto. dash. bridgewater. darpa. secdef. navy. dia.</p>
     <div class="social" id="social"></div>
+    <a class="call" href="https://cal.com/accountless" target="_blank" rel="noopener">book a call</a>
     <nav class="jump" id="jump"></nav>
   </aside>
   <main id="main"></main>
@@ -91,7 +106,7 @@ const SECTIONS = [
     ['controller', '~controller-tldr.pdf', '364edfdf-4d47-49fc-a846-4c9075bf179f_IMG-3989.jpeg'],
     ['grantr', 'https://grantr.id', '4c73e325-68cc-4650-bc75-79eba87f6479_CleanShot-2026-04-23-at-13.45.59-2x.png'],
     ['grantr: your agent controller', 'https://paragraph.com/@accountless/grantr-your-agent-controller', '64623879-0276-41b1-a975-4529fd14c6c4_og.png'],
-    ['machines.cash', 'https://paragraph.com/@accountless/what-is-machinescash?referrer=0x2F60D2BB84Eb8df6951F7215ef035eF052BA2725', 'ec2846d5-60ac-4d96-84a2-5d9202503102_5A8187B4-689E-4507-915C-2061EB2654E0.png'],
+    ['machines.cash', 'https://paragraph.com/@accountless/what-is-machinescash', 'ec2846d5-60ac-4d96-84a2-5d9202503102_5A8187B4-689E-4507-915C-2061EB2654E0.png'],
     ['realtime custody', 'https://paragraph.com/@accountless-2/realtime-custody', '55e20d3c-ebc8-4f1e-aeca-3143511d68e7_IMG-0068.jpeg'],
     ['smart keychain', '~sealvault-tldr.pdf', '936f31d3-7805-4388-9307-ad21ea1d1af6_CleanShot-2025-01-28-at-04.26.01-2x.png'],
     ['smartprofiles', 'https://alexanderchopan.github.io/prototypes/smartprofiles.html', '8b758985-b8f0-4acb-80de-1e80866dcc2e_IMG-2734.jpeg'],
@@ -100,10 +115,10 @@ const SECTIONS = [
   ['Publications', "things i've written, from intelligence analysis to internet identity.", [
     ['chinese denial and deception', '~37-3--32-67.pdf', 'f2c99410-fad4-4aa7-94fe-96a169da0cba_CleanShot-2024-08-01-at-02.46.01-2x.png'],
     ['chinese leadership decision making', '~A-Table-for-Two--Jiang-Zemin-and-the-PLA.pdf', 'd425df01-2090-422d-8e7d-f16e26e16197_CleanShot-2024-08-01-at-02.48.02-2x.png'],
-    ['consumer identity', 'https://bit.ly/consumerID', '35fe1d73-5853-446d-8270-9df1bf99a1aa_hqdefault.jpeg'],
-    ['account abstraction and prediction markets', 'https://paragraph.com/@accountless/account-abstraction-for-parlays-across-prediction-markets?referrer=0x2F60D2BB84Eb8df6951F7215ef035eF052BA2725', '241b5f06-3573-4d93-a4e5-d74cebc21b75_og.png'],
-    ['towards an account manager', 'https://paragraph.com/@accountless/preview/oYl0T8H8guFtDBc6wdvU', '12b0cabe-ba37-474f-8f3d-41954a672024_qr3vkimsujhdqdavyqx2.webp'],
-    ['web3 sucks', 'https://paragraph.com/@accountless-2/web3-sucks?referrer=0x2F60D2BB84Eb8df6951F7215ef035eF052BA2725', '396009f2-0abb-4ed8-ab29-4389ecbec381_Image.jpeg'],
+    ['consumer identity', 'https://youtu.be/GQpbgtfzQeQ', '35fe1d73-5853-446d-8270-9df1bf99a1aa_hqdefault.jpeg'],
+    ['account abstraction and prediction markets', 'https://paragraph.com/@accountless/account-abstraction-for-parlays-across-prediction-markets', '241b5f06-3573-4d93-a4e5-d74cebc21b75_og.png'],
+    ['towards an account manager', 'https://paragraph.com/@accountless/narrative-abstraction-towards-an-account-manager', '12b0cabe-ba37-474f-8f3d-41954a672024_qr3vkimsujhdqdavyqx2.webp'],
+    ['web3 sucks', 'https://paragraph.com/@accountless-2/web3-sucks', '396009f2-0abb-4ed8-ab29-4389ecbec381_Image.jpeg'],
     ['what is internet identity', 'https://paragraph.com/@accountless-2/what-is-internet-identity', '05ab8599-ddc3-4dae-ad5c-2670bb4688c1_0G6DCA416lj8uPxYkPDJR.jpeg'],
     ['what is self custody', 'https://paragraph.com/@accountless/what-is-self-custody', '266af602-383a-422f-8b00-01ecd8e08a73_IMG-2179.jpeg'],
   ]],
